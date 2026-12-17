@@ -50,7 +50,7 @@ export function parse(query: string, options?: JSONQueryParseOptions): JSONQuery
       if (query[i] === '.' && 'pipe' in currentOperators) {
         // an implicitly piped property like "fn().prop"
         const right = parseProperty()
-        left = left[0] === 'pipe' ? [...left, right] : ['pipe', left, right]
+        left = left?.[0] === 'pipe' ? [...left, right] : ['pipe', left, right]
         continue
       }
 
@@ -62,7 +62,7 @@ export function parse(query: string, options?: JSONQueryParseOptions): JSONQuery
 
       const right = parseOperator(precedenceLevel - 1)
 
-      const childName = left[0]
+      const childName = left?.[0]
       const chained = name === childName && !leftParenthesis
       if (chained && !allLeftAssociativeOperators.includes(allOperatorsMap[name])) {
         i = start

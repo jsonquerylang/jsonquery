@@ -65,6 +65,10 @@
         {
           "input": ".data | groupBy(.city).myCity",
           "output": ["pipe", ["get", "data"], ["groupBy", ["get", "city"]], ["get", "myCity"]]
+        },
+        {
+          "input": "null.foo",
+          "output": ["pipe", null, ["get", "foo"]]
         }
       ]
     },
@@ -131,6 +135,9 @@
       "tests": [
         { "input": ".score==8", "output": ["eq", ["get", "score"], 8] },
         { "input": ".score == 8", "output": ["eq", ["get", "score"], 8] },
+        { "input": "null == .a", "output": ["eq", null, ["get", "a"]] },
+        { "input": "null in [1, null]", "output": ["in", null, ["array", 1, null]] },
+        { "input": "filter(null and .x)", "output": ["filter", ["and", null, ["get", "x"]]] },
         { "input": ".score < 8", "output": ["lt", ["get", "score"], 8] },
         { "input": ".score <= 8", "output": ["lte", ["get", "score"], 8] },
         { "input": ".score > 8", "output": ["gt", ["get", "score"], 8] },
